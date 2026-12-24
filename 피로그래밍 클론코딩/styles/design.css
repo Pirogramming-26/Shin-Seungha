@@ -1,0 +1,356 @@
+/* ========== 공통 ========== */
+body {
+    background-color: #000;
+    color: #fff;
+}
+.container {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ========== header ========== */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 16px 24px 40px;
+    background: linear-gradient(to bottom, #000 50%, transparent);
+}
+.header .logo img {
+    width: 36px;
+}
+.header .nav {
+    display: flex;
+    gap: 24px;
+}
+.header .nav a {
+    display: inline-block;
+    color: #fff;
+    font-size: 15px;
+    transition: transform 0.3s ease;
+}
+.header .nav a:hover {
+    transform: translateY(-2px);
+}
+.header .nav a.active {
+    color: #8fd14f;
+}
+
+/* 좁은 화면용 햄버거 (평소에는 숨김) */
+.header .mobile-menu {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    width: 30px;
+}
+.header .mobile-menu span {
+    display: block;
+    height: 3px;
+    background-color: #fff;
+}
+.header .mobile-menu span:nth-child(1) { width: 50%; }
+.header .mobile-menu span:nth-child(2) { width: 100%; }
+.header .mobile-menu span:nth-child(3) { width: 75%; }
+
+/* ========== 25기 표시 ========== */
+.level {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 0 20px;
+}
+.level h2 {
+    font-size: 20px;
+}
+.level span,
+.level a {
+    width: 60px;
+    text-align: right;
+    color: #fff;
+    font-size: 14px;
+}
+
+/* ========== 카드 hover (공통) ========== */
+.card {
+    position: relative;
+    background-color: #333;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-2px);
+}
+
+/* 이미지 확대 */
+.card .thumb {
+    overflow: hidden;
+}
+.card .thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+.card:hover .thumb img {
+    transform: scale(1.1);
+}
+
+/* 오른쪽 위 햄버거 버튼 */
+.card .menu-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.card .menu-btn span {
+    display: block;
+    height: 2px;
+    background-color: #888;
+    transition: transform 0.3s ease;
+}
+.card .menu-btn span:nth-child(1) { transform-origin: left; }
+.card .menu-btn span:nth-child(3) { transform-origin: right; }
+.card:hover .menu-btn span:nth-child(1),
+.card:hover .menu-btn span:nth-child(3) {
+    transform: scaleX(0.5);
+}
+
+/* ========== portfolio ========== */
+.project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 40px;
+}
+.project-list .card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 16px;
+}
+.project-list .thumb {
+    flex-shrink: 0;
+    width: 150px;
+    height: 110px;
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 6px;
+}
+.project-list .info h3 {
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 4px;
+}
+.project-list .info p {
+    font-size: 16px;
+    color: #bbb;
+    line-height: 1.4;
+    margin-bottom: 18px;
+}
+.project-list .members {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.project-list .members li {
+    font-size: 14px;
+    color: #222;
+    background-color: #8a8a8a;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+.project-list .members li.leader {
+    color: #fff;
+    background-color: #3f86c0;
+}
+
+/* ========== interview ========== */
+.interview-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    padding-bottom: 40px;
+}
+.interview-list .card {
+    padding: 14px;
+}
+.interview-list .profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+.interview-list .thumb {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+}
+.interview-list .thumb img {
+    object-fit: cover;
+}
+.interview-list .name h3 {
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+.interview-list .tag {
+    display: inline-block;
+    font-size: 13px;
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+.interview-list .tag.major {
+    background-color: #3f86c0;
+}
+.interview-list .tag.non-major {
+    background-color: #c0533f;
+}
+.interview-list .quote {
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+/* ========== footer ========== */
+.footer {
+    background-color: #333;
+}
+.footer-top {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 50px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+.footer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.footer a {
+    display: inline-block;
+    color: #fff;
+    transition: transform 0.3s ease;
+}
+.footer-top a:hover {
+    transform: translateY(-2px);
+}
+.footer .rule {
+    font-size: 16px;
+}
+.footer .rule .arrow {
+    margin-left: 12px;
+}
+.footer .sns {
+    display: flex;
+    gap: 10px;
+}
+.footer .sns img,
+.footer .mail img {
+    width: 30px;
+    height: 30px;
+    padding: 6px;
+    background-color: #000;
+    border-radius: 50%;
+}
+.footer .mail {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+}
+.footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 12px;
+}
+.footer-nav a {
+    font-size: 16px;
+    padding: 0 20px;
+    border-left: 1px solid #777;
+}
+.footer-nav a:first-child {
+    border-left: none;
+}
+.footer .copyright {
+    background-color: #2a2a2a;
+    color: #aaa;
+    font-size: 13px;
+    text-align: center;
+    padding: 18px;
+}
+
+/* ========== 반응형 ========== */
+
+/* 넓은 화면 */
+@media (min-width: 769px) {
+    html,
+    body,
+    a,
+    button {
+        cursor: url('../images/cursor.svg') 12 12, auto;
+    }
+
+    .header .logo,
+    .header .nav a,
+    .level a,
+    .footer-top a {
+        cursor: url('../images/cursor-big.svg') 16 16, pointer;
+    }
+
+    .footer-top {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+/* 인터뷰 2열 */
+@media (max-width: 900px) {
+    .interview-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 좁은 화면 */
+@media (max-width: 768px) {
+    .header .nav { display: none; }
+    .header .mobile-menu { display: flex; }
+
+    .card,
+    .level h2,
+    .footer-top a {
+        cursor: pointer;
+    }
+    /* 인터뷰 1열 */
+    @media (max-width: 720px) {
+        .interview-list {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+/* 아주 좁은 화면 */
+@media (max-width: 500px) {
+    .project-list .card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .project-list .thumb {
+        width: 100%;
+        height: 160px;
+    }
+}
