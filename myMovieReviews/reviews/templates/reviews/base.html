@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}my Movie reviews{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'reviews/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <!-- 기능 11: 모든 페이지에서 클릭하면 리뷰 리스트로 -->
+        <h1 class="logo"><a href="{% url 'reviews:list' %}">my <span>Movie</span> reviews</a></h1>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{% extends 'reviews/base.html' %}
+
+{% block title %}{{ review.title }} - my Movie reviews{% endblock %}
+
+{% block content %}
+    <!-- 기능 7: 리뷰 전체 내용 -->
+    <h2 class="page-title">{{ review.title }}</h2>
+
+    <div class="info-box">
+        <p><span class="label">개봉년도</span> {{ review.release_year }}년</p>
+        <!-- 기능 9: 감독 이름 클릭 → 감독 페이지 -->
+        <p><span class="label">감독</span> <a class="director-link" href="{% url 'reviews:director' review.director.pk %}">{{ review.director.name }}</a></p>
+        <p><span class="label">주연</span> {{ review.actors }}</p>
+        <p><span class="label">장르</span> {{ review.get_genre_display }}</p>
+        <p><span class="label">별점</span> <span class="star">★</span> {{ review.rating }}</p>
+        <!-- 기능 8: 분으로 저장한 값을 "2시간 28분"으로 표시 -->
+        <p><span class="label">러닝타임</span> {{ review.running_time_display }}</p>
+    </div>
+
+    <div class="review-box">
+        {{ review.content|linebreaksbr }}
+    </div>
+{% endblock %}

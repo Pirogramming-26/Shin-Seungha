@@ -1,0 +1,47 @@
+{% extends 'reviews/base.html' %}
+
+{% block content %}
+    <!-- 기능 5, 6 + 제목 검색: 값을 GET으로 보내서 views.py에서 request.GET.get()으로 읽음 -->
+    <form class="filters" method="get" action="{% url 'reviews:list' %}">
+        <label>
+            정렬
+            <select name="sort">
+                <option value="title" {% if sort == 'title' %}selected{% endif %}>제목순</option>
+                <option value="rating" {% if sort == 'rating' %}selected{% endif %}>별점순</option>
+                <option value="running_time" {% if sort == 'running_time' %}selected{% endif %}>러닝타임순</option>
+            </select>
+        </label>
+
+        <label>
+            장르
+            <select name="genre">
+                <option value="">전체</option>
+                {% for value, label in genre_choices %}
+                    <option value="{{ value }}" {% if genre == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>
+            제목 검색
+            <input type="text" name="q" value="{{ q }}">
+        </label>
+
+        <button type="submit">적용</button>
+    </form>
+
+    <!-- 기능 3: 모든 리뷰의 개요 (제목, 개봉년도, 장르, 별점) -->
+    <ul class="card-list">
+        {% for review in reviews %}
+            <li class="card">
+                <!-- 기능 4: 제목 클릭 → 디테일 페이지 -->
+                <h3><a href="{% url 'reviews:detail' review.pk %}">{{ review.title }}</a></h3>
+                <p><span class="label">개봉년도</span> {{ review.release_year }}년</p>
+                <p><span class="label">장르</span> {{ review.get_genre_display }}</p>
+                <p><span class="label">별점</span> <span class="star">★</span> {{ review.rating }}</p>
+            </li>
+        {% empty %}
+            <li class="empty">조건에 맞는 리뷰가 없어요.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
