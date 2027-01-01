@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="page-head">
+        <h1>{% if idea %}Idea Update{% else %}Idea Create{% endif %}</h1>
+        <p>{% if idea %}아이디어를 수정해보세요.{% else %}나의 아이디어를 기록해보세요.{% endif %}</p>
+    </div>
+
+    <!-- 이미지를 보내려면 enctype="multipart/form-data"가 꼭 필요 -->
+    <form method="post" enctype="multipart/form-data" class="form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="form-actions">
+            <button type="submit" class="btn">저장</button>
+            <a href="{% if idea %}{% url 'ideas:detail' idea.pk %}{% else %}{% url 'ideas:list' %}{% endif %}" class="btn gray">취소</a>
+        </div>
+    </form>
+    <p class="meta">개발툴 목록이 비어 있으면 <a href="{% url 'ideas:devtool_create' %}">개발툴 등록</a>을 먼저 해 주세요.</p>
+{% endblock %}

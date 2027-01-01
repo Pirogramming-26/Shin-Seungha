@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="page-head">
+        <h1>{% if devtool %}Dev Tool Update{% else %}Dev Tool Create{% endif %}</h1>
+        <p>{% if devtool %}개발툴을 수정해보세요.{% else %}새로운 개발툴을 등록해보세요.{% endif %}</p>
+    </div>
+
+    <form method="post" class="form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="form-actions">
+            <button type="submit" class="btn">저장</button>
+            <a href="{% if devtool %}{% url 'ideas:devtool_detail' devtool.pk %}{% else %}{% url 'ideas:devtool_list' %}{% endif %}" class="btn gray">취소</a>
+        </div>
+    </form>
+{% endblock %}

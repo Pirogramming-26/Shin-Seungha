@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="page-head">
+        <h1>Dev Tool List</h1>
+        <p>아이디어에 사용할 개발툴 목록이에요.</p>
+    </div>
+
+    <!-- 기능 10: 개발툴 리스트, 이름 클릭 → 디테일 -->
+    <div class="tool-grid">
+        {% for devtool in devtools %}
+            <a href="{% url 'ideas:devtool_detail' devtool.pk %}" class="tool-card">
+                <span class="tag">{{ devtool.kind }}</span>
+                <h3>{{ devtool.name }}</h3>
+                <p>{{ devtool.content|truncatechars:50 }}</p>
+            </a>
+        {% empty %}
+            <p class="empty">등록된 개발툴이 없어요. <a href="{% url 'ideas:devtool_create' %}">개발툴 등록</a>부터 해 보세요!</p>
+        {% endfor %}
+    </div>
+{% endblock %}

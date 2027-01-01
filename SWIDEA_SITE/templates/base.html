@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My SW Idea{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <!-- NavBar: 로그인 상태에 따라 메뉴가 바뀜 -->
+    <nav class="navbar">
+        <a href="{% url 'ideas:list' %}" class="logo">My SW Idea</a>
+        <div class="menu">
+            <a href="{% url 'ideas:create' %}">아이디어 등록</a>
+            <a href="{% url 'ideas:list' %}">아이디어 관리</a>
+            <a href="{% url 'ideas:devtool_create' %}">개발툴 등록</a>
+            <a href="{% url 'ideas:devtool_list' %}">개발툴 관리</a>
+        </div>
+        <div class="auth">
+            {% if user.is_authenticated %}
+                <a href="{% url 'accounts:mypage' %}"><strong>{{ user.nickname|default:user.username }}</strong>님</a>
+                <!-- Django 5부터 로그아웃은 POST만 가능해서 form 버튼으로 -->
+                <form action="{% url 'accounts:logout' %}" method="post" class="inline">
+                    {% csrf_token %}
+                    <button type="submit" class="link-btn">로그아웃</button>
+                </form>
+            {% else %}
+                <a href="{% url 'accounts:login' %}">로그인</a>
+                <a href="{% url 'accounts:signup' %}">회원가입</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script>
+        // 로그인 여부와 CSRF 토큰 (fetch로 POST할 때 헤더에 넣어야 403이 안 남)
+        const IS_LOGGED_IN = {{ user.is_authenticated|yesno:"true,false" }};
+        const LOGIN_URL = "{% url 'accounts:login' %}";
+        const CSRF_TOKEN = "{{ csrf_token }}";
+
+        function goLogin() {
+            // 비로그인이면 fetch 대신 로그인 페이지로 이동 (현재 페이지로 돌아오도록 next 추가)
+            location.href = LOGIN_URL + '?next=' + encodeURIComponent(location.pathname + location.search);
+        }
+
+        // 기능 3, 8: 찜하기 토글 (새로고침 없이)
+        function toggleStar(button) {
+            if (!IS_LOGGED_IN) return goLogin();
+            fetch(button.dataset.url, {
+                method: 'POST',
+                headers: { 'X-CSRFToken': CSRF_TOKEN },
+            })
+            .then(res => res.json())
+            .then(data => {
+                button.textContent = data.starred ? '★' : '☆';
+                button.classList.toggle('on', data.starred);
+            });
+        }
+
+        // 기능 4: 관심도 +/- (새로고침 없이)
+        function changeInterest(button, action) {
+            if (!IS_LOGGED_IN) return goLogin();
+            const body = new FormData();
+            body.append('action', action);
+            fetch(button.dataset.url, {
+                method: 'POST',
+                headers: { 'X-CSRFToken': CSRF_TOKEN },
+                body: body,
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('interest-' + button.dataset.id).textContent = data.interest;
+            });
+        }
+    </script>
+    {% block script %}{% endblock %}
+</body>
+</html>

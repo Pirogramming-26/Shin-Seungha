@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ idea.title }} - My SW Idea{% endblock %}
+
+{% block content %}
+    <div class="page-head">
+        <h1>Idea Detail</h1>
+        <p>아이디어 세부내용 페이지입니다.</p>
+    </div>
+
+    <div class="detail">
+        <img src="{{ idea.image.url }}" alt="{{ idea.title }}" class="detail-img">
+        <div class="detail-info">
+            <!-- 기능 6: 모든 정보 + 기능 8: 찜 여부 -->
+            <h2>
+                {{ idea.title }}
+                <button type="button" class="star inline-star {% if is_starred %}on{% endif %}"
+                        data-url="{% url 'ideas:star' idea.pk %}" onclick="toggleStar(this)">{% if is_starred %}★{% else %}☆{% endif %}</button>
+            </h2>
+            <div class="info-row">
+                <span class="label">아이디어 관심도</span>
+                <span class="value" id="interest-{{ idea.pk }}">{{ idea.interest }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">예상 개발툴</span>
+                {% if idea.devtool %}
+                    <a href="{% url 'ideas:devtool_detail' idea.devtool.pk %}" class="tag tag-link">{{ idea.devtool.name }}</a>
+                {% else %}
+                    <span class="value">없음</span>
+                {% endif %}
+            </div>
+            <div class="info-row">
+                <span class="label">작성자</span>
+                <span class="value">{{ idea.author|default:'알 수 없음' }}</span>
+            </div>
+            <p class="content">{{ idea.content|linebreaksbr }}</p>
+            <p class="meta">등록일 {{ idea.created_at|date:"Y-m-d H:i" }}</p>
+        </div>
+    </div>
+
+    <!-- 기능 7: 삭제, 수정, 목록 -->
+    <div class="buttons">
+        <form action="{% url 'ideas:delete' idea.pk %}" method="post" class="inline"
+              onsubmit="if (!IS_LOGGED_IN) { goLogin(); return false; } return confirm('정말 삭제할까요?');">
+            {% csrf_token %}
+            <button type="submit" class="btn danger">삭제</button>
+        </form>
+        <a href="{% url 'ideas:update' idea.pk %}" class="btn">수정</a>
+        <a href="{% url 'ideas:list' %}" class="btn gray">목록</a>
+    </div>
+{% endblock %}
