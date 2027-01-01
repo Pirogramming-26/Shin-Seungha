@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="page-head">
+        <h1>My Page</h1>
+        <p>{{ user.nickname|default:user.username }}님의 아이디어 모음</p>
+    </div>
+
+    <h3 class="section-title">✏️ 내가 등록한 아이디어</h3>
+    <ul class="mini-list">
+        {% for idea in my_ideas %}
+            <li>
+                <a href="{% url 'ideas:detail' idea.pk %}" class="mini-card">
+                    <img src="{{ idea.image.url }}" alt="{{ idea.title }}">
+                    <span>{{ idea.title }}</span>
+                </a>
+            </li>
+        {% empty %}
+            <li class="empty">아직 등록한 아이디어가 없어요.</li>
+        {% endfor %}
+    </ul>
+
+    <h3 class="section-title">⭐ 내가 찜한 아이디어</h3>
+    <ul class="mini-list">
+        {% for idea in starred_ideas %}
+            <li>
+                <a href="{% url 'ideas:detail' idea.pk %}" class="mini-card">
+                    <img src="{{ idea.image.url }}" alt="{{ idea.title }}">
+                    <span>{{ idea.title }}</span>
+                </a>
+            </li>
+        {% empty %}
+            <li class="empty">아직 찜한 아이디어가 없어요. 목록에서 ☆를 눌러 보세요!</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
