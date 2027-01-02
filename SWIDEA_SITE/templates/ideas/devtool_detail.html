@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ devtool.name }} - My SW Idea{% endblock %}
+
+{% block content %}
+    <div class="page-head">
+        <h1>Dev Tool Detail</h1>
+        <p>개발툴 세부내용 페이지예요.</p>
+    </div>
+
+    <!-- 기능 12: 개발툴 정보 -->
+    <div class="box">
+        <span class="tag">{{ devtool.kind }}</span>
+        <h2>{{ devtool.name }}</h2>
+        <p class="content">{{ devtool.content|linebreaksbr }}</p>
+    </div>
+
+    <!-- 기능 13: 삭제, 수정, 목록 -->
+    <div class="buttons">
+        <form action="{% url 'ideas:devtool_delete' devtool.pk %}" method="post" class="inline"
+              onsubmit="if (!IS_LOGGED_IN) { goLogin(); return false; } return confirm('정말 삭제할까요?');">
+            {% csrf_token %}
+            <button type="submit" class="btn danger">삭제</button>
+        </form>
+        <a href="{% url 'ideas:devtool_update' devtool.pk %}" class="btn">수정</a>
+        <a href="{% url 'ideas:devtool_list' %}" class="btn gray">목록</a>
+    </div>
+
+    <!-- 기능 12: 이 개발툴을 사용하는 아이디어, 제목 클릭 → 아이디어 디테일 -->
+    <h3 class="section-title">{{ devtool.name }}을(를) 사용하는 아이디어</h3>
+    <ul class="mini-list">
+        {% for idea in ideas %}
+            <li>
+                <a href="{% url 'ideas:detail' idea.pk %}" class="mini-card">
+                    <img src="{{ idea.image.url }}" alt="{{ idea.title }}">
+                    <span>{{ idea.title }}</span>
+                </a>
+            </li>
+        {% empty %}
+            <li class="empty">아직 이 개발툴을 사용하는 아이디어가 없어요.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
